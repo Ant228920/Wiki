@@ -24,15 +24,12 @@ class StatisticsTimesScraper(BaseScraper):
             return []
 
         data = []
-        # Пропускаємо заголовки
         for row in table.find('tbody').find_all('tr'):
             cols = row.find_all('td')
 
-            # На скріншоті 9 колонок. Перевіряємо, чи їх хоча б 8
             if len(cols) >= 8:
                 country = cols[0].text.strip()
                 population_str = cols[1].text.strip()
-                # Беремо останню колонку ([-1]), щоб точно потрапити в Continent
                 region = cols[-1].text.strip()
 
                 population = self._clean_population(population_str)

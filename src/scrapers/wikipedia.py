@@ -33,16 +33,13 @@ class WikipediaScraper(BaseScraper):
         for row in main_table.find_all('tr')[1:]:
             cols = row.find_all(['td', 'th'])
 
-            # Перевіряємо, чи є в рядку хоча б 6 колонок (від 0 до 5)
             if len(cols) >= 6:
-                # Беремо дані за правильними індексами зі скріншоту
                 country = cols[1].text.split('[')[0].strip()
                 population_str = cols[3].text.strip()
                 region = cols[5].text.strip()
 
                 population = self._clean_population(population_str)
 
-                # Відфільтровуємо заголовки та "World"
                 if population > 0 and country != "World" and country != "Location":
                     data.append({
                         "country_name": country,

@@ -19,7 +19,6 @@ class DatabaseRepository:
             {"source": source}
         )
 
-        # Додаємо нові
         objects = [Country(**data) for data in countries_data]
         self.session.add_all(objects)
         await self.session.commit()
