@@ -13,7 +13,6 @@ class DatabaseRepository:
 
         source = countries_data[0]['source']
 
-        # Видаляємо старі дані цього джерела
         await self.session.execute(
             text("DELETE FROM countries WHERE source = :source"),
             {"source": source}

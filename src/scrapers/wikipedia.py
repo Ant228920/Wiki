@@ -34,9 +34,14 @@ class WikipediaScraper(BaseScraper):
             cols = row.find_all(['td', 'th'])
 
             if len(cols) >= 6:
-                country = cols[1].text.split('[')[0].strip()
-                population_str = cols[3].text.strip()
-                region = cols[5].text.strip()
+                # ВАЖЛИВО: додаємо .split('(')[0] для очищення від залежних територій
+                country = cols[0].text.split('[')[0].split('(')[0].strip()
+
+                # Беремо населення з першої колонки (1) - дані за 2022
+                population_str = cols[1].text.strip()
+
+                # Беремо макрорегіон з колонки 4
+                region = cols[4].text.strip()
 
                 population = self._clean_population(population_str)
 
